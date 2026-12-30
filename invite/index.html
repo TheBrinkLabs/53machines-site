@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're invited to Higgins Food</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --green: #2ed47a; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0f1a30;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 440px; margin: 0 auto; padding: 56px 24px; text-align: center; }
+  h1 { font-size: 1.6rem; margin: 0 0 10px; }
+  p { color: #c8cfdc; margin: 0 0 24px; }
+  .code {
+    display: inline-block;
+    font: 700 1.7rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.18em;
+    background: #1a2744;
+    border: 1px solid #2c3b5e;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 0 0 12px;
+  }
+  .btn {
+    display: block;
+    background: #C9A84C;
+    color: #0f1a30;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 24px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .btn.secondary { background: transparent; color: #fff; border: 1px solid #3a4a70; }
+  button.copy { background: none; border: 0; color: #C9A84C; font: inherit; font-weight: 600; cursor: pointer; padding: 6px; }
+  .steps { text-align: left; color: #c8cfdc; font-size: 0.95rem; margin: 28px 0 0; padding-left: 1.2em; }
+  .steps li { margin-bottom: 8px; }
+  .bad { display: none; }
+  footer { margin-top: 40px; font-size: 0.8rem; color: #7d879c; }
+  footer a { color: #9aa6c0; }
+</style>
+</head>
+<body>
+<main>
+  <div id="good">
+    <h1>You're invited to Higgins Food</h1>
+    <p>Someone wants to plan meals and share the shopping with you. Open the invite in the app to join them.</p>
+    <div class="code" id="code"></div><br>
+    <button class="copy" id="copy" type="button">Copy code</button>
+    <a class="btn" id="open" href="#">Open in Higgins Food</a>
+    <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.brinklabs.higginsfood">Get Higgins Food on Google Play</a>
+    <ol class="steps">
+      <li>Install Higgins Food and sign in.</li>
+      <li>Come back to this page and tap <strong>Open in Higgins Food</strong>.</li>
+      <li>If that doesn't work, go to <strong>People › Have an invite code?</strong> in the app and enter the code above.</li>
+    </ol>
+  </div>
+  <div class="bad" id="bad">
+    <h1>This invite link isn't complete</h1>
+    <p>Ask the person who invited you to send the link again, or to tell you the 10-character code. You can enter it in Higgins Food under <strong>People › Have an invite code?</strong>.</p>
+  </div>
+  <footer>Higgins Food is made by <a href="/">53 Machines</a> · <a href="/higgins-privacy-policy.html">Privacy</a></footer>
+</main>
+<script>
+  // The code arrives as ?c=ABC123… (or ?code=). Only letters and digits
+  // are accepted, and it's shown as text, never as HTML.
+  var q = new URLSearchParams(location.search);
+  var code = ((q.get('c') || q.get('code') || '').toUpperCase().match(/^[A-Z0-9]{6,16}$/) || [''])[0];
+  if (!code) {
+    document.getElementById('good').style.display = 'none';
+    document.getElementById('bad').style.display = 'block';
+  } else {
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = 'higginsfood://invite?code=' + encodeURIComponent(code);
+    document.getElementById('copy').addEventListener('click', function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject())
+        .then(function () { b.textContent = 'Copied'; })
+        .catch(function () { b.textContent = 'Select the code above to copy it'; });
+    });
+  }
+</script>
+</body>
+</html>
